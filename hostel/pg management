@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel/PG Management Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .hidden {
+            display: none;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-gray-900 text-white transition-all duration-300 z-50">
+        <div class="p-6 border-b border-gray-800">
+            <h1 class="text-2xl font-bold">PG Manager</h1>
+            <p class="text-gray-400 text-sm mt-1">Admin Portal</p>
+        </div>
+        <nav class="p-4">
+            <button onclick="showPage('home')" class="nav-btn w-full flex items-center gap-3 p-3 rounded-lg mb-2 hover:bg-gray-800 transition">
+                <span>🏠</span>
+                <span>Home</span>
+            </button>
+            <button onclick="showPage('dashboard')" class="nav-btn w-full flex items-center gap-3 p-3 rounded-lg mb-2 hover:bg-gray-800 transition">
+                <span>📊</span>
+                <span>Dashboard</span>
+            </button>
+            <button onclick="showPage('rooms')" class="nav-btn w-full flex items-center gap-3 p-3 rounded-lg mb-2 hover:bg-gray-800 transition">
+                <span>🏠</span>
+                <span>Rooms</span>
+            </button>
+            <button onclick="showPage('tenants')" class="nav-btn w-full flex items-center gap-3 p-3 rounded-lg mb-2 hover:bg-gray-800 transition">
+                <span>👥</span>
+                <span>Tenants</span>
+            </button>
+            <button onclick="showPage('payments')" class="nav-btn w-full flex items-center gap-3 p-3 rounded-lg mb-2 hover:bg-gray-800 transition">
+                <span>💰</span>
+                <span>Payments</span>
+            </button>
+            <button onclick="showPage('complaints')" class="nav-btn w-full flex items-center gap-3 p-3 rounded-lg mb-2 hover:bg-gray-800 transition">
+                <span>🔧</span>
+                <span>Complaints</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <div id="main-content" class="ml-64 transition-all duration-300">
+        
+        <!-- Header (shown on all pages except home) -->
+        <header id="header" class="bg-white shadow-md p-4 flex items-center justify-between hidden">
+            <button onclick="toggleSidebar()" class="text-gray-700 hover:text-gray-900">
+                <span id="menu-icon">☰</span>
+            </button>
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <p class="font-semibold text-gray-800">Admin User</p>
+                    <p class="text-sm text-gray-500">admin@pgmanager.com</p>
+                </div>
+                <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Home Page -->
+        <div id="home-page" class="page">
+            <div class="min-h-screen gradient-bg flex items-center justify-center p-8">
+                <div class="text-center text-white max-w-4xl">
+                    <h1 class="text-6xl font-bold mb-6">Hostel & PG Management Platform</h1>
+                    <p class="text-2xl mb-8 text-blue-100">Streamline your hostel operations with our comprehensive digital solution</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+                        <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6">
+                            <div class="text-4xl mb-3">🏠</div>
+                            <h3 class="font-semibold text-lg">Room Management</h3>
+                        </div>
+                        <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6">
+                            <div class="text-4xl mb-3">👥</div>
+                            <h3 class="font-semibold text-lg">Tenant Tracking</h3>
+                        </div>
+                        <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6">
+                            <div class="text-4xl mb-3">💰</div>
+                            <h3 class="font-semibold text-lg">Rent Payments</h3>
+                        </div>
+                        <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6">
+                            <div class="text-4xl mb-3">🔧</div>
+                            <h3 class="font-semibold text-lg">Maintenance</h3>
+                        </div>
+                    </div>
+                    <button onclick="showPage('dashboard')" class="bg-white text-blue-600 px-12 py-4 rounded-full text-xl font-semibold hover:bg-blue-50 transition shadow-2xl">
+                        Go to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page hidden">
+            <div class="p-8 bg-gray-50 min-h-screen">
+                <h1 class="text-4xl font-bold mb-8 text-gray-800">Dashboard Overview</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Rooms</p>
+                                <p class="text-3xl font-bold text-gray-800">6</p>
+                            </div>
+                            <span class="text-4xl">🏠</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Occupied</p>
+                                <p class="text-3xl font-bold text-gray-800">3</p>
+                            </div>
+                            <span class="text-4xl">👥</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-orange-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Available</p>
+                                <p class="text-3xl font-bold text-gray-800">2</p>
+                            </div>
+                            <span class="text-4xl">✅</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-purple-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Revenue</p>
+                                <p class="text-3xl font-bold text-gray-800">₹31,000</p>
+                            </div>
+                            <span class="text-4xl">💰</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold mb-4 text-gray-800">Recent Complaints</h2>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-semibold text-gray-800">Room 101</p>
+                                    <p class="text-sm text-gray-600">AC not working</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">In Progress</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-semibold text-gray-800">Room 103</p>
+                                    <p class="text-sm text-gray-600">Water leakage</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">Open</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold mb-4 text-gray-800">Pending Payments</h2>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-semibold text-gray-800">Mike Johnson</p>
+                                    <p class="text-sm text-gray-600">Room 104</p>
+                                </div>
+                                <p class="text-lg font-bold text-red-600">₹15,000</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rooms Page -->
+        <div id="rooms-page" class="page hidden">
+            <div class="p-8 bg-gray-50 min-h-screen">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800">Room Management</h1>
+                    <button class="bg-blue-600 text-white px-6 py-3 rounded-lg flex items-center gap-2 hover:bg-blue-700 transition shadow-lg">
+                        <span>➕</span>
+                        Add Room
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-800 text-white">
+                                <tr>
+                                    <th class="px-6 py-4 text-left">Room No.</th>
+                                    <th class="px-6 py-4 text-left">Type</th>
+                                    <th class="px-6 py-4 text-left">Status</th>
+                                    <th class="px-6 py-4 text-left">Tenant</th>
+                                    <th class="px-6 py-4 text-left">Rent</th>
+                                    <th class="px-6 py-4 text-left">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">101</td>
+                                    <td class="px-6 py-4 text-gray-600">Single</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Occupied</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-600">John Doe</td>
+                                    <td class="px-6 py-4 font-semibold text-gray-800">₹8,000</td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 font-semibold">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">102</td>
+                                    <td class="px-6 py-4 text-gray-600">Double</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">Available</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-600">-</td>
+                                    <td class="px-6 py-4 font-semibold text-gray-800">₹12,000</td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 font-semibold">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">103</td>
+                                    <td class="px-6 py-4 text-gray-600">Single</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Occupied</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-600">Jane Smith</td>
+                                    <td class="px-6 py-4 font-semibold text-gray-800">₹8,000</td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 font-semibold">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">104</td>
+                                    <td class="px-6 py-4 text-gray-600">Triple</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Occupied</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-600">Mike Johnson</td>
+                                    <td class="px-6 py-4 font-semibold text-gray-800">₹15,000</td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 font-semibold">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">201</td>
+                                    <td class="px-6 py-4 text-gray-600">Double</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">Available</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-600">-</td>
+                                    <td class="px-6 py-4 font-semibold text-gray-800">₹12,000</td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 font-semibold">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">202</td>
+                                    <td class="px-6 py-4 text-gray-600">Single</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">Maintenance</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-600">-</td>
+                                    <td class="px-6 py-4 font-semibold text-gray-800">₹8,000</td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 font-semibold">Edit</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tenants Page -->
+        <div id="tenants-page" class="page hidden">
+            <div class="p-8 bg-gray-50 min-h-screen">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800">Tenant Management</h1>
+                    <button class="bg-blue-600 text-white px-6 py-3 rounded-lg flex items-center gap-2 hover:bg-blue-700 transition shadow-lg">
+                        <span>➕</span>
+                        Add Tenant
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-800 text-white">
+                                <tr>
+                                    <th class="px-6 py-4 text-left">Name</th>
+                                    <th class="px-6 py-4 text-left">Room</th>
+                                    <th class="px-6 py-4 text-left">Phone</th>
+                                    <th class="px-6 py-4 text-left">Join Date</th>
+                                    <th class="px-6 py-4 text-left">Rent Status</th>
+                                    <th class="px-6 py-4 text-left">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">John Doe</td>
+                                    <td class="px-6 py-4 text-gray-600">101</td>
+                                    <td class="px-6 py-4 text-gray-600">+91 98765 43210</td>
+                                    <td class="px-6 py-4 text-gray-600">2024-01-15</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Paid</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 font-semibold">View</button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">Jane Smith</td>
+                                    <td class="px-6 py-4 text-gray-600">103</td>
+                                    <td class="px-6 py-4 text-gray-600">+91 98765 43211</td>
+                                    <td class="px-6 py-4 text-gray-600">2024-02-01</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Paid</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 font-semibold">View</button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">Mike Johnson</td>
+                                    <td class="px-6 py-4 text-gray-600">104</td>
+                                    <td class="px-6 py-4 text-gray-600">+91 98765 43212</td>
+                                    <td class="px-6 py-4 text-gray-600">2024-03-10</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">Pending</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 font-semibold">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payments Page -->
+        <div id="payments-page" class="page hidden">
+            <div class="p-8 bg-gray-50 min-h-screen">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800">Rent Payments</h1>
+                    <button class="bg-blue-600 text-white px-6 py-3 rounded-lg flex items-center gap-2 hover:bg-blue-700 transition shadow-lg">
+                        <span>➕</span>
+                        Record Payment
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-800 text-white">
+                                <tr>
+                                    <th class="px-6 py-4 text-left">Tenant</th>
+                                    <th class="px-6 py-4 text-left">Room</th>
+                                    <th class="px-6 py-4 text-left">Amount</th>
+                                    <th class="px-6 py-4 text-left">Date</th>
+                                    <th class="px-6 py-4 text-left">Method</th>
+                                    <th class="px-6 py-4 text-left">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">John Doe</td>
+                                    <td class="px-6 py-4 text-gray-600">101</td>
+                                    <td class="px-6 py-4 font-semibold text-gray-800">₹8,000</td>
+                                    <td class="px-6 py-4 text-gray-600">2024-12-01</td>
+                                    <td class="px-6 py-4 text-gray-600">UPI</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Paid</span>
+                                    </td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">Jane Smith</td>
+                                    <td class="px-6 py-4 text-gray-600">103</td>
+                                    <td class="px-6 py-4 font-semibold text-gray-800">₹8,000</td>
+                                    <td class="px-6 py-4 text-gray-600">2024-12-01</td>
+                                    <td class="px-6 py-4 text-gray-600">Cash</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Paid</span>
+                                    </td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">Mike Johnson</td>
+                                    <td class="px-6 py-4 text-gray-600">104</td>
+                                    <td class="px-6 py-4 font-semibold text-gray-800">₹15,000</td>
+                                    <td class="px-6 py-4 text-gray-600">2024-12-01</td>
+                                    <td class="px-6 py-4 text-gray-600">-</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">Pending</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complaints Page -->
+        <div id="complaints-page" class="page hidden">
+            <div class="p-8 bg-gray-50 min-h-screen">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800">Maintenance Complaints</h1>
+                    <button class="bg-blue-600 text-white px-6 py-3 rounded-lg flex items-center gap-2 hover:bg-blue-700 transition shadow-lg">
+                        <span>➕</span>
+                        New Complaint
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-800 text-white">
+                                <tr>
+                                    <th class="px-6 py-4 text-left">Room</th>
+                                    <th class="px-6 py-4 text-left">Issue</th>
+                                    <th class="px-6 py-4 text-left">Priority</th>
+                                    <th class="px-6 py-4 text-left">Status</th>
+                                    <th class="px-6 py-4 text-left">Date</th>
+                                    <th class="px-6 py-4 text-left">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">101</td>
+                                    <td class="px-6 py-4 text-gray-600">AC not working</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-700">High</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">In Progress</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-600">2024-12-20</td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 font-semibold">Update</button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="px-6 py-4 font-semibold text-gray-800">103</td>
+                                    <td class="px-6 py-4 text-gray-600">Water leakage</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">Critical</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3
